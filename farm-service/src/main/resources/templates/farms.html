@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AgriSmart - My Farms</title>
+
+    <link rel="stylesheet"
+          href="/css/farms.css">
+
+</head>
+
+<body>
+
+<!-- ================================= -->
+<!-- SIDEBAR -->
+<!-- ================================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">🌾</div>
+
+        <div>
+            <h2>AgriSmart</h2>
+            <span>Smart Agriculture</span>
+        </div>
+
+    </div>
+
+    <nav>
+
+        <a href="http://localhost:9091/dashboard">
+            📊 Dashboard
+        </a>
+
+        <a href="/farms" class="active">
+            🚜 My Farms
+        </a>
+
+        <a href="#">
+            🌱 Crops
+        </a>
+
+        <a href="#">
+            💧 Irrigation
+        </a>
+
+        <a href="#">
+            📡 Telemetry
+        </a>
+
+        <a href="#">
+            📑 Reports
+        </a>
+
+        <a href="#">
+            🔔 Alerts
+        </a>
+
+        <a href="#">
+            👤 Profile
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="http://localhost:9091/login">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- ================================= -->
+<!-- MAIN -->
+<!-- ================================= -->
+
+<main class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div>
+            <h1>🚜 My Farms</h1>
+            <p>Manage and monitor your agricultural farms</p>
+        </div>
+
+        <div class="farmer-profile">
+
+            <div class="notification">
+                🔔
+            </div>
+
+            <div class="profile-icon">
+                L
+            </div>
+
+            <div>
+                <strong>Lakshmi</strong>
+                <small>Farmer</small>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- PAGE CONTENT -->
+
+    <section class="content">
+
+
+        <!-- STAT CARDS -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card green">
+
+                <div class="stat-icon">
+                    🚜
+                </div>
+
+                <div>
+                    <h3 th:text="${farms.size()}">0</h3>
+                    <p>Total Farms</p>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card blue">
+
+                <div class="stat-icon">
+                    📐
+                </div>
+
+                <div>
+                    <h3 id="totalArea">0</h3>
+                    <p>Total Acres</p>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card orange">
+
+                <div class="stat-icon">
+                    🌱
+                </div>
+
+                <div>
+                    <h3 th:text="${farms.size()}">0</h3>
+                    <p>Active Farms</p>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card purple">
+
+                <div class="stat-icon">
+                    💧
+                </div>
+
+                <div>
+                    <h3>Smart</h3>
+                    <p>Irrigation</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADD FARM SECTION -->
+
+        <div class="add-farm-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>🌱 Add New Farm</h2>
+                    <p>Enter your farm details below</p>
+                </div>
+
+            </div>
+
+
+            <form action="/farms/add"
+                  method="post"
+                  class="farm-form">
+
+                <div class="form-group">
+
+                    <label>Farm Name</label>
+
+                    <input type="text"
+                           name="farmName"
+                           placeholder="Example: Green Valley Farm"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>📍 Location</label>
+
+                    <input type="text"
+                           name="location"
+                           placeholder="Village / City"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>📐 Area (Acres)</label>
+
+                    <input type="number"
+                           name="area"
+                           step="0.01"
+                           min="0.1"
+                           placeholder="Example: 5.5"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>🌍 Soil Type</label>
+
+                    <select name="soilType" required>
+
+                        <option value="">
+                            Select Soil Type
+                        </option>
+
+                        <option value="Red Soil">
+                            🔴 Red Soil
+                        </option>
+
+                        <option value="Black Soil">
+                            ⚫ Black Soil
+                        </option>
+
+                        <option value="Alluvial Soil">
+                            🟤 Alluvial Soil
+                        </option>
+
+                        <option value="Sandy Soil">
+                            🟡 Sandy Soil
+                        </option>
+
+                        <option value="Clay Soil">
+                            🟫 Clay Soil
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>🌾 Crop</label>
+
+                    <select name="cropName" required>
+
+                        <option value="">
+                            Select Crop
+                        </option>
+
+                        <option value="Rice">
+                            🌾 Rice
+                        </option>
+
+                        <option value="Maize">
+                            🌽 Maize
+                        </option>
+
+                        <option value="Tomato">
+                            🍅 Tomato
+                        </option>
+
+                        <option value="Chilli">
+                            🌶️ Chilli
+                        </option>
+
+                        <option value="Cotton">
+                            🌿 Cotton
+                        </option>
+
+                        <option value="Groundnut">
+                            🥜 Groundnut
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>💧 Irrigation Type</label>
+
+                    <select name="irrigationType"
+                            required>
+
+                        <option value="">
+                            Select Irrigation
+                        </option>
+
+                        <option value="Drip Irrigation">
+                            💧 Drip Irrigation
+                        </option>
+
+                        <option value="Sprinkler">
+                            💦 Sprinkler
+                        </option>
+
+                        <option value="Flood Irrigation">
+                            🌊 Flood Irrigation
+                        </option>
+
+                        <option value="Rainfed">
+                            🌧️ Rainfed
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit"
+                        class="add-button">
+
+                    ➕ Add Farm
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- FARM LIST -->
+
+        <div class="farm-list-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>🌾 Your Farms</h2>
+
+                    <p>
+                        All registered farms
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMPTY -->
+
+            <div class="empty-state"
+                 th:if="${farms.isEmpty()}">
+
+                <div class="empty-icon">
+                    🚜
+                </div>
+
+                <h3>No Farms Added Yet</h3>
+
+                <p>
+                    Add your first farm using the form above.
+                </p>
+
+            </div>
+
+
+            <!-- FARM CARDS -->
+
+            <div class="farm-grid"
+                 th:if="${!farms.isEmpty()}">
+
+                <div class="farm-card"
+                     th:each="farm : ${farms}">
+
+                    <div class="farm-card-header">
+
+                        <div class="farm-icon">
+                            🌾
+                        </div>
+
+                        <div>
+
+                            <h3 th:text="${farm.farmName}">
+                                Green Valley Farm
+                            </h3>
+
+                            <p>
+                                📍
+                                <span th:text="${farm.location}">
+                                    Location
+                                </span>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="farm-details">
+
+                        <div class="detail">
+
+                            <span>📐 Area</span>
+
+                            <strong>
+                                <span th:text="${farm.area}">
+                                    5
+                                </span>
+                                Acres
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <span>🌍 Soil</span>
+
+                            <strong th:text="${farm.soilType}">
+                                Red Soil
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <span>🌱 Crop</span>
+
+                            <strong th:text="${farm.cropName}">
+                                Rice
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <span>💧 Irrigation</span>
+
+                            <strong th:text="${farm.irrigationType}">
+                                Drip
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="farm-status">
+
+                        <span class="status">
+                            ● Active
+                        </span>
+
+                        <span>
+                            Farm ID:
+                            <strong th:text="${farm.id}">
+                                1
+                            </strong>
+                        </span>
+
+                    </div>
+
+
+                    <div class="farm-actions">
+
+                        <button type="button"
+                                class="view-button"
+                                th:attr="data-id=${farm.id}"
+                                onclick="viewFarm(this)">
+                            👁 View
+                        </button>
+
+                        <a class="delete-button"
+                           th:href="@{/farms/delete/{id}(id=${farm.id})}"
+                           onclick="delete confirmDelete(event, this)">
+                            🗑 Delete
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ================================= -->
+<!-- FARM DETAILS MODAL -->
+<!-- ================================= -->
+
+<div id="farmModal"
+     class="modal-overlay">
+
+    <div class="modal">
+
+        <button class="close-button"
+                onclick="closeFarmModal()">
+            ×
+        </button>
+
+        <div class="modal-icon">
+            🌾
+        </div>
+
+        <h2 id="modalFarmName">
+            Farm Details
+        </h2>
+
+        <div id="modalContent">
+            Loading...
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="/js/farms.js"></script>
+
+</body>
+
+</html>

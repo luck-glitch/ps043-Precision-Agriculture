@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriSmart - My Crops</title>
+
+    <link rel="stylesheet" href="/css/farms.css">
+    <link rel="stylesheet" href="/css/crops.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">🌾</div>
+
+        <div>
+            <h2>AgriSmart</h2>
+            <span>Smart Agriculture</span>
+        </div>
+    </div>
+
+    <nav>
+
+        <a href="http://localhost:9091/dashboard">
+            📊 Dashboard
+        </a>
+
+        <a href="/farms">
+            🚜 My Farms
+        </a>
+
+        <a href="/crops" class="active">
+            🌱 My Crops
+        </a>
+
+        <a href="#">
+            💧 Irrigation
+        </a>
+
+        <a href="#">
+            📡 Telemetry
+        </a>
+
+        <a href="#">
+            📑 Reports
+        </a>
+
+        <a href="#">
+            🔔 Alerts
+        </a>
+
+        <a href="#">
+            👤 Profile
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="http://localhost:9091/login">
+            🚪 Logout
+        </a>
+    </div>
+
+</aside>
+
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div>
+            <h1>🌱 My Crops</h1>
+            <p>Manage and monitor your crop growth</p>
+        </div>
+
+        <div class="farmer-profile">
+
+            <div class="notification">🔔</div>
+
+            <div class="profile-icon">L</div>
+
+            <div>
+                <strong>Lakshmi</strong>
+                <small>Farmer</small>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <section class="content">
+
+        <!-- STATISTICS -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card green">
+                <div class="stat-icon">🌱</div>
+
+                <div>
+                    <h3 id="totalCrops">0</h3>
+                    <p>Total Crops</p>
+                </div>
+            </div>
+
+            <div class="stat-card blue">
+                <div class="stat-icon">🌿</div>
+
+                <div>
+                    <h3 id="growingCrops">0</h3>
+                    <p>Growing Crops</p>
+                </div>
+            </div>
+
+            <div class="stat-card orange">
+                <div class="stat-icon">🌾</div>
+
+                <div>
+                    <h3 id="harvestedCrops">0</h3>
+                    <p>Harvested Crops</p>
+                </div>
+            </div>
+
+            <div class="stat-card purple">
+                <div class="stat-icon">📐</div>
+
+                <div>
+                    <h3 id="totalCropArea">0</h3>
+                    <p>Total Acres</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ADD CROP FORM -->
+
+        <div class="add-farm-section">
+
+            <div class="section-heading">
+                <h2>🌱 Add New Crop</h2>
+                <p>Enter your crop details below</p>
+            </div>
+
+            <form id="cropForm" class="farm-form">
+
+                <div class="form-group">
+
+                    <label>Farm ID</label>
+
+                    <input type="number"
+                           id="farmId"
+                           min="1"
+                           placeholder="Enter existing Farm ID"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Crop Name</label>
+
+                    <select id="cropName" required>
+
+                        <option value="">Select Crop</option>
+                        <option value="Rice">Rice</option>
+                        <option value="Maize">Maize</option>
+                        <option value="Tomato">Tomato</option>
+                        <option value="Chilli">Chilli</option>
+                        <option value="Cotton">Cotton</option>
+                        <option value="Groundnut">Groundnut</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Crop Variety</label>
+
+                    <input type="text"
+                           id="variety"
+                           placeholder="Example: BPT 5204"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Sowing Date</label>
+
+                    <input type="date"
+                           id="sowingDate"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Expected Harvest Date</label>
+
+                    <input type="date"
+                           id="expectedHarvestDate"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Farm Area (Acres)</label>
+
+                    <input type="number"
+                           id="farmArea"
+                           step="0.01"
+                           min="0.1"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Soil Type</label>
+
+                    <select id="soilType" required>
+
+                        <option value="">Select Soil</option>
+                        <option value="Red Soil">Red Soil</option>
+                        <option value="Black Soil">Black Soil</option>
+                        <option value="Alluvial Soil">Alluvial Soil</option>
+                        <option value="Sandy Soil">Sandy Soil</option>
+                        <option value="Clay Soil">Clay Soil</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Growth Stage</label>
+
+                    <select id="growthStage" required>
+
+                        <option value="">Select Stage</option>
+                        <option value="Seedling">Seedling</option>
+                        <option value="Vegetative">Vegetative</option>
+                        <option value="Flowering">Flowering</option>
+                        <option value="Maturity">Maturity</option>
+                        <option value="Harvested">Harvested</option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit" class="add-button">
+                    ➕ Add Crop
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </div>
+
+
+        <!-- CROP LIST -->
+
+        <div class="farm-list-section">
+
+            <div class="section-heading">
+                <h2>🌾 Your Crops</h2>
+                <p>All registered crops</p>
+            </div>
+
+            <div id="cropGrid" class="farm-grid">
+
+                <div class="empty-state">
+                    <div class="empty-icon">🌱</div>
+                    <h3>Loading Crops...</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+<script src="/js/crops.js"></script>
+
+</body>
+</html>

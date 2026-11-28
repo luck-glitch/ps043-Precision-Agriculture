@@ -1,0 +1,46 @@
+/* CROP PAGE */
+
+#message {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+#cropGrid {
+    margin-top: 20px;
+}
+
+#cropGrid .empty-state {
+    grid-column: 1 / -1;
+}
+
+#cropGrid .farm-card {
+    min-width: 0;
+}
+
+#cropGrid .farm-card-header {
+    background: linear-gradient(
+        135deg,
+        #e8f5e9,
+        #f1f8e9
+    );
+}
+
+#cropGrid .farm-card-header h3 {
+    color: #1b5e20;
+}
+
+#cropGrid .farm-actions {
+    padding: 15px 18px 20px;
+}
+
+#cropGrid .delete-button {
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+
+    #cropGrid {
+        grid-template-columns: 1fr;
+    }
+
+}
